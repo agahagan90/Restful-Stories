@@ -21,6 +21,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.unit.dp
@@ -59,7 +62,13 @@ fun RequestBar(
             modifier = Modifier
                 .weight(1f)
                 .padding(horizontal = 4.dp, vertical = 2.dp)
-                .background(MaterialTheme.colorScheme.background),
+                .background(MaterialTheme.colorScheme.background)
+                .onKeyEvent({
+                    if (it.key == Key.Enter) {
+                        callback()
+                    }
+                    true
+                }),
             singleLine = true,
             textStyle = MaterialTheme.typography.bodyMedium
         )

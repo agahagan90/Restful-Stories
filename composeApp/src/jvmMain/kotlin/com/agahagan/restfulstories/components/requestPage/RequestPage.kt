@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.material.Divider
+import androidx.compose.material.Text
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -17,6 +18,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.agahagan.restfulstories.utilities.convertJsonToAnnotatedString
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.request.get
@@ -27,7 +29,9 @@ import kotlinx.coroutines.launch
 fun RequestPage(param: String, modifier: Modifier = Modifier) {
     var method by remember { mutableStateOf("GET") }
     var address by remember { mutableStateOf("") }
+
     var response by remember { mutableStateOf("") }
+    val responseFormatted = derivedStateOf { convertJsonToAnnotatedString(response) }
 
     val client = remember { HttpClient(CIO) }
     val scope = rememberCoroutineScope()
@@ -63,7 +67,7 @@ fun RequestPage(param: String, modifier: Modifier = Modifier) {
         Divider(color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(vertical = 8.dp))
 
         BasicText(
-            response,
+            responseFormatted.value,
             modifier = Modifier
                 .fillMaxSize()
                 .border(1.dp, MaterialTheme.colorScheme.outline)
