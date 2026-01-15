@@ -10,7 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.agahagan.restfulstories.components.RequestBar
-import com.agahagan.restfulstories.components.page.RequestPage
+import com.agahagan.restfulstories.components.requestPage.RequestPage
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
