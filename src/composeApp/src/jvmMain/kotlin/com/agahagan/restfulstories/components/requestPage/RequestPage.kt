@@ -28,7 +28,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun RequestPage(param: String, modifier: Modifier = Modifier) {
     var method by remember { mutableStateOf("GET") }
-    var address by remember { mutableStateOf("") }
+    var address by remember { mutableStateOf("http://localhost:8080") }
 
     var response by remember { mutableStateOf("") }
     val responseFormatted = derivedStateOf { convertJsonToAnnotatedString(response) }

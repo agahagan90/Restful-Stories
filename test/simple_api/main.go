@@ -6,14 +6,20 @@ import (
 )
 
 type BasicResponse struct {
-	Message string `json:"message"`
+	Message        string `json:"message"`
+	NestedResponse BasicNestedResponse
+}
+
+type BasicNestedResponse struct {
+	NestedMessage string `json:"nestedMessage"`
+	Count         int    `json:"count"`
 }
 
 func main() {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		response := BasicResponse{Message: "Hello World"}
+		response := BasicResponse{Message: "Hello World", NestedResponse: BasicNestedResponse{NestedMessage: "Nested Hello World", Count: 10}}
 		responseJson, err := json.Marshal(response)
 
 		if err != nil {
